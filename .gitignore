@@ -1,0 +1,44 @@
+# Somente os arquivos necessários para reconstruir e documentar o projeto.
+/*
+!/.gitignore
+!/README.md
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/Docs/
+!/Tools/
+
+# Estado local, recuperação do Unity e artefatos de compilação.
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build/
+/Builds/
+/MemoryCaptures/
+/Recordings/
+/Entrega/
+**/__pycache__/
+*.pyc
+*.tmp
+*.bak
+*.log
+*.user
+*.csproj
+*.sln
+*.slnx
+*.exe
+
+# Configurações locais e arquivos de credenciais.
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.keystore
+.DS_Store
+Thumbs.db

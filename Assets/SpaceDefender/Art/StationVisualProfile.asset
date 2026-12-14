@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21261fff7d81d4047b92276f3508f752, type: 3}
+  m_Name: StationVisualProfile
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::SpaceDefender.Editor.StationVisualProfile
+  astronautIdle: {fileID: 21300000, guid: 15a271a0527c52842aaf6f2775afd22f, type: 3}
+  robotIdle: {fileID: 21300000, guid: 22ae9f42e47cc394292a17564b3acefc, type: 3}
+  astronautClips: {fileID: 0}
+  robotClips: {fileID: 0}
+  platform: {fileID: 21300000, guid: 3d66a4f49a1f633428ec0c2c484010ec, type: 3}
+  laboratoryPlatform: {fileID: 21300000, guid: 24b5b02653432294384f33bf7f1a97e0, type: 3}
+  reactorPlatform: {fileID: 21300000, guid: 9ae2b315b0b9a464697f007c037f58da, type: 3}
+  ladder: {fileID: 21300000, guid: 25faa98c2661ab64d9d8f8c806b5c943, type: 3}
+  cell: {fileID: 21300000, guid: 3cced7cc94d573c4a9106ef6bcf1f487, type: 3}
+  doorClosed: {fileID: 21300000, guid: e647f31f95c50bb4f82290fd017fbed9, type: 3}
+  doorOpen: {fileID: 21300000, guid: 08b0fcb2a795cd442b766e781a607497, type: 3}
+  hazard: {fileID: 21300000, guid: fce84b0c9f6bc824fab7cb4dfeed41cb, type: 3}
+  wall: {fileID: 0}
+  stationLandmark: {fileID: 0}
+  laboratoryLandmark: {fileID: 0}
+  reactorLandmark: {fileID: 0}
+  stationBackground: {fileID: 21300000, guid: 37d24b504db58304789d94a709667a2e, type: 3}
+  laboratoryBackground: {fileID: 21300000, guid: 8857a3298b82008489935e7e94d7cee6, type: 3}
+  reactorBackground: {fileID: 21300000, guid: 585f2d8f5faf7ab428ee7e7c983fe497, type: 3}
+  menuPortrait: {fileID: 21300000, guid: 946d73ba32378a54da90422c68a1da2c, type: 3}

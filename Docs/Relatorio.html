@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Relatório teórico · SpaceDefender</title>
+<style>
+@page {size:A4; margin:15mm 17mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;color:#182738;font:10.5pt/1.46 "Segoe UI",Arial,sans-serif}
+.sheet{break-after:page;position:relative;min-height:248mm;padding-bottom:13mm}
+.sheet:last-child{break-after:auto}
+h1,h2,h3{margin:0;color:#102237;line-height:1.12}
+h1{font-size:41pt;letter-spacing:-.045em}
+h2{font-size:23pt;letter-spacing:-.025em;margin:.30em 0 .75em}
+h3{font-size:13pt;margin:1.05em 0 .35em}
+p{margin:.35em 0 .85em}
+small{font-size:8.6pt}
+.header{border-top:4px solid #168777;padding:11px 0 3px;color:#16675e;font-weight:700;letter-spacing:.11em;text-transform:uppercase;font-size:8.5pt}
+.lead{font-size:15pt;line-height:1.35;color:#29465a;margin:.7em 0 1.05em}
+.note{background:#e9f6f2;border-left:3px solid #168777;padding:11px 14px;margin:16px 0;color:#1d413f}
+.footer{position:absolute;bottom:0;left:0;right:0;border-top:1px solid #cbd9dd;margin-top:20px;padding-top:8px;font-size:8.5pt;color:#456073;display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:10pt;margin:12px 0 18px}
+th,td{vertical-align:top;text-align:left;padding:8px 9px;border-bottom:1px solid #d6e0e5}
+th{background:#10283d;color:white}
+td:first-child{font-weight:650}
+figure{margin:0}
+figure img{width:100%;display:block;background:#102237;border-radius:5px}
+figcaption{margin-top:4px;color:#456073;font-size:8.4pt}
+.cover{max-width:100%;margin-top:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.results{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}
+ul{padding-left:19px;margin:.35em 0 .8em}
+li{margin-bottom:.46em}
+a{color:#185e6a;text-decoration:underline}
+code{font-family:Consolas,monospace;color:#254c64;font-size:.94em}
+</style>
+<body>
+<section class="sheet">
+<div class="header">Game Development · Parte teórica</div>
+<h1>SpaceDefender</h1>
+<p class="lead">Plataforma lateral 2D em uma estação orbital</p>
+<p><strong>Victor Mattos</strong> · UNIFECAF · Análise e Desenvolvimento de Sistemas · 2026</p>
+<p>Um apagão isolou três setores da estação. O astronauta recupera células de energia, reabre as passagens e estabiliza o reator para concluir a missão. O projeto aplica física 2D, design de níveis, interface e áudio a uma campanha curta feita em C# no Unity 6000.6.8f1 com Universal 2D.</p>
+<figure class="cover"><img src="Imagens/level01-estacao-espacial.png" alt="Captura do astronauta na Estação Espacial"><figcaption>A Estação Espacial apresenta o personagem, as passarelas e os indicadores da missão.</figcaption></figure>
+<h3>Princípios de plataforma</h3>
+<p>Um jogo de plataforma organiza o deslocamento em torno do alcance dos saltos, das superfícies de apoio e da leitura de perigos. Aqui, andar ajuda a posicionar o personagem junto a uma borda ou escada. Correr amplia a distância horizontal do salto. A escada abre rotas acima da altura que o pulo alcança a partir do piso.</p>
+<h3>Planejamento do projeto</h3>
+<p>A implementação partiu do movimento e da geometria da Estação Espacial. Em seguida foram ligados os coletáveis, os danos, o HUD e a porta. Com essa base, os mesmos prefabs passaram a atender três layouts, com alterações de posição, alcance de patrulha, velocidade e quantidade de células.</p>
+<div class="footer"><span>SpaceDefender · Relatório teórico</span><span>01 / 04</span></div>
+</section>
+<section class="sheet">
+<div class="header">Design de níveis</div>
+<h2>Três setores com dificuldade crescente</h2>
+<p>O percurso apresenta uma habilidade, pede que ela seja usada em outro contexto e depois combina essa habilidade com obstáculos. As 15 células ficam distribuídas entre o piso e as rotas elevadas. O jogador avança por cada porta ao recuperar todas as células do setor.</p>
+<table>
+<thead><tr><th>Setor</th><th>Coleta</th><th>Desafio</th></tr></thead>
+<tbody>
+<tr><td>Estação Espacial</td><td>4 células</td><td>Uma escada, os primeiros pisos eletrificados e vãos de cerca de três unidades. A passarela mostra a função das rotas altas.</td></tr>
+<tr><td>Laboratório Abandonado</td><td>5 células</td><td>Dois acessos por escada, desvios elevados e vãos de até 3,65 unidades. Os robôs ocupam mais trechos do piso.</td></tr>
+<tr><td>Reator Nuclear</td><td>6 células</td><td>Vãos com até 4,15 unidades entre pisos, patrulhas mais rápidas e riscos próximos a pontos de partida e pouso.</td></tr>
+</tbody>
+</table>
+<div class="grid">
+<figure><img src="Imagens/level01-estacao-espacial.png" alt="Estação Espacial"><figcaption>01 · Estação Espacial</figcaption></figure>
+<figure><img src="Imagens/level02-laboratorio-abandonado.png" alt="Laboratório Abandonado"><figcaption>02 · Laboratório Abandonado</figcaption></figure>
+<figure><img src="Imagens/level03-reator-nuclear.png" alt="Reator Nuclear"><figcaption>03 · Reator Nuclear</figcaption></figure>
+</div>
+<h3>Como os riscos orientam o jogador</h3>
+<p>O piso eletrificado contrasta com o metal das plataformas. As células se destacam no fundo escuro, e cada setor tem um acento de cor próprio. A câmera acompanha o astronauta no eixo horizontal e mantém a vista dentro dos limites do setor.</p>
+<h3>Aprendizado e recuperação</h3>
+<p>A missão começa com três vidas. Sofrer dano devolve o astronauta ao começo do setor com as células obtidas e 1,15 s de proteção contra contatos. Cair sobre um robô dá 200 pontos e um impulso vertical. Encostar pela lateral custa uma vida. As portas liberadas levam ao próximo setor com as vidas restantes e o placar acumulado. A saída do Reator Nuclear conclui a campanha.</p>
+<p>O menu salva os setores desbloqueados, as vidas restantes e o placar de entrada. Reiniciar recarrega a fase atual com três vidas e o placar de entrada. Os inimigos e coletáveis são recriados para que a pontuação de uma tentativa anterior não seja somada novamente.</p>
+<div class="footer"><span>SpaceDefender · Relatório teórico</span><span>02 / 04</span></div>
+</section>
+<section class="sheet">
+<div class="header">Implementação em Unity</div>
+<h2>Física, interação, arte e som</h2>
+<h3>Game loop em C#</h3>
+<p>O <code>Astronaut</code> lê ações do Input System em <code>Update</code> e conserva a intenção de pulo por até 0,12 s e aceita saltos por 0,09 s após deixar uma borda. Em <code>FixedUpdate</code>, aplica velocidade ao <code>Rigidbody2D</code>, verifica o chão por uma sonda abaixo da cápsula e ajusta a gravidade quando o personagem está escalando. A câmera usa <code>LateUpdate</code> para seguir a posição já atualizada. <a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.FixedUpdate.html">Unity · FixedUpdate</a>, <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/Actions.html">Input System · Actions</a>.</p>
+<p>Os gatilhos detectam contato com células, obstáculos e a porta. <code>LevelSession</code> centraliza vidas, pontuação, coleta e transição. O robô patrulha com <code>MovePosition</code>. Ao receber um pisão, desativa seu gatilho, toca o clipe de derrota no Animator e desaparece. O critério do pisão combina a descida do astronauta, a altura anterior dos pés e o alinhamento com o robô.</p>
+<h3>HUD e feedback</h3>
+<p>Os menus e o HUD usam TextMeshPro em Canvas de referência 1920 × 1080. Ao pausar, o relógio do jogo e o áudio param enquanto a interface continua ativa. As preferências gravam volume, resolução e tela cheia. O HUD exibe vidas, pontos e células. A coleta gera brilho e som, e a porta sinaliza quando se abre.</p>
+<h3>Sprites e animações</h3>
+<p>Cinco imagens geradas pelo ChatGPT serviram de base à edição Full HD. As três paredes em paralaxe foram limpas para separar a decoração das plataformas e escadas físicas. As folhas foram recortadas com transparência e alinhadas aos pivôs. Os clipes usam quadros distintos de caminhada, corrida, pulo, escalada e patrulha. O Animator escolhe o estado do astronauta usando a velocidade, o contato com o chão e a condição de escalada. <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationClips.html">Unity · Animation clips</a>.</p>
+<h3>Trilha e efeitos</h3>
+<p>A trilha original <em>Órbita</em> usa pulsos eletrônicos e notas sustentadas para dar o clima da estação. Uma fonte de áudio toca a música em repetição e outra dispara efeitos de pulo, coleta, dano, contato com robôs e estados da porta. Os volumes são independentes para manter os efeitos perceptíveis durante a trilha. O gerador local escreve WAVs sem depender de bibliotecas externas. <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/class-AudioSource.html">Unity · Audio Source</a>.</p>
+<div class="footer"><span>SpaceDefender · Relatório teórico</span><span>03 / 04</span></div>
+</section>
+<section class="sheet">
+<div class="header">Teoria aplicada</div>
+<h2>Decisões que aparecem no jogo</h2>
+<table>
+<thead><tr><th>Conceito</th><th>Aplicação no SpaceDefender</th></tr></thead>
+<tbody>
+<tr><td>Resposta dos controles</td><td>A leitura de ações acontece por quadro. A mudança de velocidade e o salto entram no passo fixo da física.</td></tr>
+<tr><td>Progressão</td><td>A Estação Espacial apresenta movimentos. O Laboratório combina escadas e corrida. O Reator acrescenta vãos mais largos e patrulhas mais rápidas.</td></tr>
+<tr><td>Feedback imediato</td><td>O brilho e o som confirmam uma coleta. A porta muda de cor e o HUD aponta o que falta para avançar.</td></tr>
+<tr><td>Reuso de componentes</td><td>As mesmas células, plataformas e patrulhas servem aos três layouts. O gerador registra as cenas na ordem da campanha.</td></tr>
+</tbody>
+</table>
+<h3>Verificação da campanha</h3>
+<div class="results">
+<p>A auditoria em Play Mode verifica os botões, os textos, a pausa, os controles, a física e o reinício nas três fases. Uma partida usa somente teclas do Input System do menu à vitória. Uma nova sessão verifica o carregamento das fases desbloqueadas, das vidas, da pontuação de entrada e das configurações.</p>
+<figure><img src="Imagens/campanha-concluida.png" alt="HUD e tela final da missão"><figcaption>Vitória no Reator Nuclear com 2.900 pontos na partida contínua.</figcaption></figure>
+</div>
+<h3>Estudo e reprodução</h3>
+<p><code>StationSector.cs</code> contém as coordenadas e velocidades das fases. O aluno pode alterar uma patrulha, reconstruir a campanha pelo menu do Editor e comparar o efeito no percurso. O perfil de arte permite trocar sprites e usar Animator Override Controllers mantendo a lógica do jogo. O README organiza controles, instalação e código. Os créditos identificam os recursos originais e as ferramentas da Unity.</p>
+<div class="footer"><span>SpaceDefender · Relatório teórico</span><span>04 / 04</span></div>
+</section>
+</body>
+</html>
