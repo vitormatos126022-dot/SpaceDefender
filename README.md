@@ -1,6 +1,6 @@
 # SpaceDefender
 
-Victor Mattos · UNIFECAF · Análise e Desenvolvimento de Sistemas · Game Development · 2026
+Victor Matos · UNIFECAF · Análise e Desenvolvimento de Sistemas · Game Development · 2026
 
 Plataforma lateral 2D em uma estação orbital. A edição Full HD usa cinco imagens geradas pelo ChatGPT como base para os cenários, a interface e os sprites animados. Depois de um apagão, um astronauta atravessa três setores e recupera as células de energia necessárias para estabilizar o reator.
 
